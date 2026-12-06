@@ -1,0 +1,7 @@
+/* iManage × Microsoft Teams page (Figma 52:189). Shared layout: case-study.css */
+
+/* The screenshot is cropped slightly top and bottom, as in the Figma */
+.case-hero--imanage .case-hero__shot img {
+  top: -2.63%;
+  height: 110.63%;
+}

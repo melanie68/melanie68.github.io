@@ -1,0 +1,452 @@
+.know {
+  padding: 62px 0 88px;
+  background: var(--butter);
+}
+
+.know__intro {
+  margin: 14px 0 97px;
+  font: 400 clamp(20px, 2.2vw, 32px) / 1.2 var(--font-body);
+}
+
+/* "melanie." logo: orange dot sits behind the "n" */
+.know__logo {
+  position: relative;
+  display: inline-block;
+}
+
+.know__logo-dot {
+  position: absolute;
+  left: 2.27em;
+  top: -0.05em;
+  width: 1.41em;
+  height: 1.34em;
+  max-width: none;
+}
+
+.know__logo-text {
+  position: relative;
+}
+
+.quiz {
+  width: min(1239px, 100%);
+}
+
+.quiz__card {
+  display: flex;
+  flex-direction: column;
+  min-height: 631px;
+  padding: 0 96px 39px 78px;
+  border-radius: var(--radius-xl);
+  background: var(--cream);
+}
+
+.quiz__header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 47px -48px 28px 0;
+  padding-left: 24px;
+}
+
+.quiz__icon {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 65px;
+  height: 65px;
+  max-width: none;
+}
+
+.quiz__question {
+  position: relative;
+  padding-top: 22px;
+  font: 500 clamp(24px, 2.5vw, 36px) / 1.3 var(--font-display);
+}
+
+.quiz__progress {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.quiz__dots {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-right: 8px;
+}
+
+.quiz__dot {
+  width: 20px;
+  height: 20px;
+  max-width: none;
+}
+
+.quiz__dot--current {
+  width: 28px;
+  height: 28px;
+}
+
+.quiz__dot--todo {
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+
+.quiz__count {
+  font: 300 clamp(18px, 2.2vw, 32px) / normal var(--font-body);
+}
+
+.quiz__options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 1023px;
+}
+
+.quiz__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 88px;
+  padding-left: 88px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-xl);
+  background: var(--cream);
+  font: 400 clamp(18px, 2.2vw, 32px) / 1.2 var(--font-body);
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quiz__option:hover {
+  background: var(--butter);
+}
+
+.quiz__option.is-selected,
+.quiz__option.is-answer {
+  background: var(--butter);
+}
+
+.quiz__option:has(input:focus-visible) {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.quiz__option.is-locked {
+  cursor: default;
+}
+
+.quiz__option.is-locked:not(.is-selected):not(.is-answer):hover {
+  background: var(--cream);
+}
+
+/* the filled radio on the option you picked */
+.quiz__radio-dot {
+  position: absolute;
+  left: 34.5px;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateY(-50%);
+  animation: quiz-pop 0.2s ease;
+}
+
+@keyframes quiz-pop {
+  from {
+    scale: 0.4;
+  }
+}
+
+/* CORRECT / INCORRECT on the right of the option */
+.quiz__mark {
+  margin-left: auto;
+  margin-right: 56px;
+  padding-left: 16px;
+  font: 400 clamp(16px, 2.2vw, 32px) / 1 var(--font-body);
+  text-transform: uppercase;
+  animation: quiz-fade 0.25s ease;
+}
+
+@keyframes quiz-fade {
+  from {
+    opacity: 0;
+    translate: 8px 0;
+  }
+}
+
+.quiz__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.quiz__option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quiz__option img {
+  position: absolute;
+  left: 25px;
+  top: 50%;
+  width: 45px;
+  height: 45px;
+  max-width: none;
+  transform: translateY(-50%);
+}
+
+.quiz__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 34px;
+}
+
+.quiz__skip,
+.quiz__next {
+  height: 59px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-xl);
+  transition: transform 0.15s ease;
+}
+
+.quiz__skip:hover,
+.quiz__next:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.quiz__next:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.quiz__skip {
+  min-width: 226px;
+  padding: 0 24px;
+  background: transparent;
+  font: 400 clamp(18px, 1.67vw, 24px) / 1 var(--font-body);
+}
+
+.quiz__next {
+  display: grid;
+  place-items: center;
+  width: 124px;
+  background: var(--ink);
+}
+
+.quiz__next img {
+  width: 35px;
+  height: 14.7px;
+  max-width: none;
+}
+
+/* Final "who I am" slide (Figma 181:173): bio on the left, framed photo on the right */
+.quiz__card--reveal {
+  min-height: 860px;
+  padding: 74px 64px 56px 56px;
+}
+
+.reveal {
+  display: grid;
+  grid-template-columns: minmax(0, 660px) minmax(0, 402px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 48px;
+  animation: quiz-fade 0.4s ease;
+}
+
+.reveal__title {
+  font: 500 clamp(40px, 4.45vw, 64px) / 1.2 var(--font-display);
+}
+
+.reveal__name {
+  color: var(--orange);
+}
+
+.reveal__bio {
+  margin-top: 16px;
+  padding-left: 7px;
+  font: 400 clamp(17px, 1.67vw, 24px) / 1.25 var(--font-body);
+}
+
+.reveal__bio p + p {
+  margin-top: 1.25em;
+}
+
+.quiz__hi {
+  font-weight: 500;
+  color: var(--orange);
+}
+
+.reveal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 32px;
+  padding-left: 7px;
+}
+
+.reveal__score {
+  font: 400 clamp(16px, 1.4vw, 20px) / 1.2 var(--font-body);
+}
+
+.reveal__score strong {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.quiz__skip.reveal__again {
+  min-width: 0;
+  height: 44px;
+  padding: 0 20px;
+  font-size: clamp(16px, 1.25vw, 18px);
+}
+
+/* photo in a rounded black frame, olive + sage circles at two corners */
+.reveal__photo {
+  position: relative;
+  margin: 83px 0 0;
+}
+
+.reveal__frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 402 / 513;
+  padding: 3.9% 4.7% 3.9%;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: var(--cream);
+}
+
+.reveal__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* positions are % of the 402 × 513 frame, so they scale with it */
+.reveal__circle {
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.reveal__circle--sage-top {
+  top: -9.9%;
+  left: -9.2%;
+  width: 31.6%;
+  background: var(--sage);
+}
+
+.reveal__circle--olive-top {
+  top: -7.2%;
+  left: -9%;
+  width: 28.1%;
+  background: var(--olive);
+}
+
+.reveal__circle--sage-bottom {
+  top: 88.5%;
+  left: 73.6%;
+  width: 31.6%;
+  background: var(--sage);
+}
+
+.reveal__circle--olive-bottom {
+  top: 88.5%;
+  left: 70.6%;
+  width: 28.1%;
+  background: var(--olive);
+}
+
+@media (max-width: 900px) {
+  .know {
+    padding: 48px 0 72px;
+  }
+  .know__intro {
+    margin-bottom: 64px;
+  }
+  .quiz__card {
+    min-height: 0;
+    padding: 0 24px 32px;
+  }
+  .quiz__header {
+    flex-direction: column;
+    gap: 0;
+    margin: 28px 0 16px;
+    padding-left: 0;
+  }
+  .quiz__icon {
+    position: static;
+    width: 48px;
+    height: 48px;
+    margin-bottom: -28px;
+  }
+  .quiz__question {
+    line-height: 1.3;
+  }
+  .quiz__progress {
+    margin-top: 8px;
+  }
+  .quiz__dot {
+    width: 14px;
+    height: 14px;
+  }
+  .quiz__dot--current {
+    width: 20px;
+    height: 20px;
+  }
+  .quiz__mark {
+    margin-right: 0;
+  }
+  .quiz__radio-dot {
+    left: 24px;
+    width: 20px;
+    height: 20px;
+  }
+  .quiz__card--reveal {
+    padding: 40px 24px 48px;
+  }
+  .reveal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reveal__bio,
+  .reveal__footer {
+    padding-left: 0;
+  }
+  .reveal__photo {
+    justify-self: center;
+    width: min(320px, 78%);
+    margin: 8px 0 16px;
+  }
+  .quiz__option {
+    height: auto;
+    min-height: 68px;
+    padding: 12px 20px 12px 72px;
+  }
+  .quiz__option img {
+    left: 16px;
+    width: 36px;
+    height: 36px;
+  }
+  .quiz__skip {
+    min-width: 0;
+  }
+  .quiz__next {
+    width: 96px;
+  }
+}

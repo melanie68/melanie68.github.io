@@ -1,0 +1,169 @@
+.hero {
+  padding: 106px 0 124px;
+}
+
+.hero__inner {
+  position: relative;
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__role {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+  font: 500 clamp(16px, 1.67vw, 24px) / 1.2 var(--font-body);
+}
+
+.hero__role-dot {
+  width: 15px;
+  height: 15px;
+}
+
+/* Headline: "Bright ideas." then the italic orange line */
+.hero__title {
+  max-width: 6.63em;
+  margin-bottom: clamp(24px, 3.3vw, 47px);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(52px, 6.67vw, 96px);
+  line-height: 0.9375;
+}
+
+.hero__title em {
+  display: block;
+  font-style: italic;
+  color: var(--orange);
+}
+
+.hero__bio {
+  max-width: min(651px, 47vw);
+  font-size: clamp(18px, 1.67vw, 24px);
+  line-height: normal;
+}
+
+.hero__bio p + p {
+  margin-top: 1.25em;
+}
+
+.hero__bio strong {
+  font-weight: 700;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 291px;
+  height: 64px;
+  margin-top: clamp(28px, 3.3vw, 47px);
+  padding: 0 32px 0 22px;
+  border-radius: var(--radius-xl);
+  background: var(--orange);
+  color: #fff;
+  font: 400 clamp(18px, 1.67vw, 24px) / 1 var(--font-body);
+  transition: transform 0.2s ease;
+}
+
+.hero__cta:hover {
+  transform: translateY(-2px);
+}
+
+.hero__cta-arrow {
+  width: 28px;
+  height: 14.7px;
+  max-width: none;
+  transition: transform 0.2s ease;
+}
+
+.hero__cta:hover .hero__cta-arrow {
+  transform: translateX(4px);
+}
+
+/* Blob artwork: three stacked shapes on the right, positioned in % so it scales */
+.hero__art {
+  position: absolute;
+  top: -9px;
+  left: 51%;
+  width: 55.2%;
+  aspect-ratio: 681 / 632;
+  z-index: 0;
+}
+
+.hero__blob {
+  position: absolute;
+  max-width: none;
+}
+
+/* Parallax: each layer drifts at its own speed as the page scrolls */
+.hero__blob--1 {
+  translate: 0 calc(var(--scroll-y, 0px) * -0.14);
+}
+
+.hero__blob--2 {
+  translate: 0 calc(var(--scroll-y, 0px) * -0.06);
+}
+
+.hero__blob--3 {
+  translate: 0 calc(var(--scroll-y, 0px) * -0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__blob {
+    translate: none !important;
+  }
+}
+
+.hero__blob--1 {
+  left: 3.96%;
+  top: 0;
+  width: 96%;
+  height: 93.8%;
+}
+
+.hero__blob--2 {
+  left: 0;
+  top: 16%;
+  width: 77.8%;
+  height: 84%;
+}
+
+.hero__blob--3 {
+  left: 4%;
+  top: 12.3%;
+  width: 77.8%;
+  height: 84%;
+}
+
+/* Stack the artwork under the copy once there isn't room beside it */
+@media (max-width: 1100px) {
+  .hero {
+    padding: 72px 0 80px;
+  }
+  .hero__role,
+  .hero__bio {
+    max-width: none;
+  }
+  .hero__art {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(100%, 520px);
+    margin: 48px auto 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 48px 0 56px;
+  }
+  .hero__art {
+    width: min(100%, 340px);
+    margin-top: 36px;
+  }
+}

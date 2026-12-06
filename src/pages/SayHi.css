@@ -1,0 +1,156 @@
+/* Say hi! page (Figma 1:6, 1440 wide) */
+
+.sayhi {
+  overflow-x: clip;
+  padding: 43px 0 76px;
+}
+
+.sayhi__inner {
+  display: grid;
+  /* the circle column is narrower than the circle, so it runs off the right edge */
+  grid-template-columns: minmax(0, 535px) 644px;
+  justify-content: space-between;
+  align-items: start;
+  gap: 40px;
+  margin-left: clamp(20px, 7.9vw, 114px);
+}
+
+.sayhi__copy {
+  padding-top: 47px;
+}
+
+.sayhi__title {
+  font: 500 clamp(56px, 6.67vw, 96px) / 0.9375 var(--font-display);
+}
+
+.sayhi__title em {
+  font-style: italic;
+  color: var(--orange);
+}
+
+.sayhi__lead {
+  max-width: 523px;
+  margin-top: 23px;
+  font: 400 clamp(18px, 1.67vw, 24px) / 1.25 var(--font-body);
+}
+
+/* Orange circle with a peach one peeking out on the left; runs off the right edge */
+.sayhi__bubble {
+  position: relative;
+  width: 666px;
+  height: 606px;
+  margin-left: 38px;
+  padding: 100px 149px 0 106px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: -38px 0 0 0 var(--peach);
+  color: var(--cream);
+}
+
+.sayhi__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.sayhi__label {
+  margin: 0 0 10px 6px;
+  font: 400 clamp(22px, 2.22vw, 32px) / 1.25 var(--font-body);
+}
+
+.sayhi__input {
+  width: 411px;
+  max-width: 100%;
+  height: 55px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 20px / 1.3 var(--font-body);
+  transition: box-shadow 0.2s ease;
+}
+
+.sayhi__input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.sayhi__input + .sayhi__label {
+  margin-top: 26px;
+}
+
+.sayhi__input--area {
+  width: 415px;
+  height: 156px;
+  padding: 14px 18px;
+  resize: vertical;
+}
+
+.sayhi__send {
+  width: 409px;
+  max-width: 100%;
+  height: 49px;
+  margin-top: 17px;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--ink);
+  color: #fff;
+  font: 500 24px / 1 var(--font-body);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.sayhi__send:hover {
+  transform: translateY(-2px);
+  background: #222;
+}
+
+.sayhi__thanks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 411px;
+  padding-top: 40px;
+  font: 400 clamp(17px, 1.53vw, 22px) / 1.35 var(--font-body);
+}
+
+.sayhi__thanks-title {
+  font: italic 500 clamp(32px, 3.34vw, 48px) / 1.1 var(--font-display);
+}
+
+.sayhi__thanks a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Below ~1200px the circle doesn't fit beside the text: stack, and use a rounded card */
+@media (max-width: 1199px) {
+  .sayhi {
+    padding-bottom: 96px;
+  }
+  .sayhi__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    width: auto;
+    margin: 0 clamp(20px, 4.6vw, 66px);
+  }
+  .sayhi__copy {
+    padding-top: 16px;
+  }
+  .sayhi__bubble {
+    width: auto;
+    height: auto;
+    max-width: 560px;
+    margin-left: 18px;
+    padding: 40px clamp(20px, 5vw, 48px) 44px;
+    border-radius: 40px;
+    box-shadow: -18px 18px 0 0 var(--peach);
+  }
+  .sayhi__input,
+  .sayhi__input--area,
+  .sayhi__send {
+    width: 100%;
+  }
+  .sayhi__thanks {
+    padding-top: 0;
+  }
+}

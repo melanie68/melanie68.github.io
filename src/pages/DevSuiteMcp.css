@@ -1,0 +1,544 @@
+/* DevSuite MCP Server page (Figma 61:39). Shared layout: case-study.css */
+
+/* ---------------- Hero: olive folder, sage panel ---------------- */
+/* Page theme: olive banner + contents circle, sage panel + small circles */
+.case--devsuite {
+  --hero-bg: var(--olive);
+  --panel-bg: var(--sage);
+  --carousel-back: var(--sage);
+  --carousel-accent: var(--olive);
+}
+
+.case-hero--devsuite {
+  --shot-ratio: 968 / 496;
+  /* panel height (968×496 shot + 77px padding) minus the 49px it hangs below */
+  --overlap: calc((min(1082px, 100% - 64px) - 114px) * 0.5124 + 28px);
+  padding-bottom: 0; /* no Watch demo button hanging off this panel */
+}
+
+.case-hero--devsuite .case-hero__tab {
+  min-width: 50.3%;
+  padding: 0 37px;
+}
+
+.case-hero--devsuite .case-hero__body {
+  padding: 22px 37px calc(var(--overlap) + 103px);
+}
+
+.case-hero--devsuite .case-hero__title {
+  max-width: 718px;
+  padding-bottom: 14px;
+}
+
+.case-hero--devsuite .case-hero__tags {
+  gap: 8px 30px;
+  margin-top: 20px;
+  font-size: clamp(18px, 2.22vw, 32px);
+}
+
+.case-hero--devsuite .case-hero__tags li + li::before {
+  margin-right: 30px;
+}
+
+.case-hero--devsuite .case-hero__panel {
+  padding: 39px 57px 38px;
+}
+
+/* ---------------- Shared bits on this page ---------------- */
+.case-card--gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.case-subhead {
+  margin-top: 30px;
+  font: italic 500 clamp(26px, 2.5vw, 36px) / 1.36 var(--font-display);
+  color: var(--orange);
+}
+
+.case-subhead--olive {
+  margin: 0 0 14px 15px;
+  color: var(--olive);
+}
+
+.case-text--tight {
+  margin-top: 0;
+}
+
+/* Screenshot of Claude answering a question with DevSuite data */
+.ds-action {
+  max-width: 746px;
+  margin: 40px 0 0;
+  padding: 18px;
+  border: 2px solid var(--ink);
+  border-radius: var(--case-radius);
+  background: #fff;
+  box-shadow: 18px -18px 0 0 var(--sage);
+}
+
+.ds-action img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+/* ---------------- MCP flow diagram ----------------
+   Everything is centered on the MCP Server column; Claude sits to its left.
+   The diagram is a bit wider than the text column (as in the Figma), so it
+   starts 23px left of the text and centers the server at 472px on a 1440 page. */
+.flow {
+  display: grid;
+  justify-items: center;
+  width: 814px;
+  max-width: calc(100% + 23px);
+  margin: 56px 0 56px -23px;
+}
+
+.flow__block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 546px;
+  max-width: 100%;
+  min-height: 194px;
+  padding: 27px 40px 39px;
+  border-radius: var(--case-radius);
+  background: var(--orange);
+  color: var(--cream);
+  text-align: center;
+}
+
+.flow__title {
+  font: 500 clamp(30px, 3.34vw, 48px) / 1.25 var(--font-body);
+}
+
+.flow__body {
+  max-width: 399px;
+  font: 400 clamp(16px, 1.67vw, 24px) / 1.25 var(--font-body);
+}
+
+.flow__arrow {
+  width: 43.5px;
+  height: 17.3px;
+  max-width: none;
+}
+
+.flow__arrow--down {
+  rotate: 90deg;
+}
+
+.flow__arrow--left {
+  rotate: 180deg;
+}
+
+/* vertical arrows between rows */
+.flow__down {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  overflow: visible;
+}
+
+.flow__middle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 429px minmax(0, 1fr);
+  width: 100%;
+}
+
+/* Claude + the two-way arrows, in the left column, touching the server */
+.flow__side {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 246px -21px 0 0;
+}
+
+.flow__claude {
+  display: grid;
+  place-items: center;
+  width: 156px;
+  height: 69px;
+  border: 2px solid var(--ink);
+  border-radius: 15px;
+  background: var(--cream);
+  font: 500 clamp(26px, 2.5vw, 36px) / 1 var(--font-body);
+}
+
+.flow__swap {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.flow__server {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 561px;
+  padding: 22px 32px 32px;
+  border: 2px solid var(--ink);
+  border-radius: var(--case-radius);
+  background: var(--cream);
+}
+
+.flow__server-title {
+  font: 500 clamp(30px, 3.34vw, 48px) / 1.25 var(--font-body);
+  text-align: center;
+}
+
+.flow__server-sub {
+  margin-top: 9px;
+  font: 400 clamp(16px, 1.67vw, 24px) / 1.25 var(--font-body);
+  text-align: center;
+}
+
+.flow__tools {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.flow__tool {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 303px;
+  max-width: 100%;
+  min-height: 173px;
+  padding: 21px 31px;
+  border-radius: var(--case-radius);
+  background: var(--orange);
+  color: var(--cream);
+  transition: transform 0.2s ease;
+}
+
+.flow__tool:hover {
+  transform: translateY(-3px) rotate(-1deg);
+}
+
+.flow__tool-label {
+  font: 500 24px / 1.25 var(--font-display);
+}
+
+.flow__tool-name {
+  font: 400 clamp(18px, 1.67vw, 24px) / 1.25 var(--font-body);
+}
+
+.flow__chips {
+  display: flex;
+  gap: 19px;
+  margin-top: 13px;
+}
+
+.flow__chips span {
+  display: grid;
+  place-items: center;
+  width: 111px;
+  height: 45px;
+  border-radius: 15px;
+  background: var(--peach);
+  font: 400 clamp(18px, 1.67vw, 24px) / 1 var(--font-body);
+}
+
+/* ---------------- Documentation card ---------------- */
+.ds-docs {
+  /* same left edge and width as the other cards; the olive sheet peeks out
+     inside this box instead of hanging past the text column */
+  max-width: 746px;
+  margin-top: 74px;
+  padding: 29px 0 0 30px;
+}
+
+.ds-docs__card {
+  width: 100%;
+  padding: 45px 40px 47px 39px;
+  border: 2px solid var(--ink);
+  border-radius: var(--case-radius);
+  background: var(--cream);
+  /* the olive sheet peeking out behind, up and to the left */
+  box-shadow: -30px -29px 0 0 var(--olive);
+}
+
+.ds-docs__text {
+  max-width: 737px;
+  padding-left: 15px;
+  font: 400 clamp(17px, 1.67vw, 24px) / 1.25 var(--font-body);
+}
+
+.ds-docs__text p + p {
+  margin-top: 1.25em;
+}
+
+/* Notebook pages stacked in a pile; the arrows bring the next page to the top */
+.notes {
+  position: relative;
+  width: min(330px, 72%);
+  aspect-ratio: 3 / 4;
+  margin: 52px auto 0;
+}
+
+.notes__page {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 14px 24px -14px rgb(0 0 0 / 0.45);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.45s ease;
+}
+
+.notes__page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* position in the pile: 0 = on top */
+.notes__page[data-pos='0'] {
+  z-index: 3;
+  cursor: zoom-in;
+}
+
+.notes__page[data-pos='1'] {
+  z-index: 2;
+  transform: translate(22px, 10px) rotate(5deg);
+}
+
+.notes__page[data-pos='2'] {
+  z-index: 1;
+  transform: translate(-22px, 14px) rotate(-5deg);
+}
+
+.notes__page[data-pos='0']:hover,
+.notes__page[data-pos='0']:focus-visible {
+  transform: translateY(-6px);
+}
+
+.notes__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.notes__arrow {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  font: 400 24px / 1 var(--font-body);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.notes__arrow:hover {
+  background: var(--sage);
+  transform: translateY(-2px);
+}
+
+.notes__label {
+  min-width: 12ch;
+  text-align: center;
+  font: 500 clamp(15px, 1.25vw, 18px) / 1.25 var(--font-body);
+}
+
+.notes__hint {
+  margin-top: 12px;
+  text-align: center;
+  font: italic 400 clamp(15px, 1.25vw, 18px) / 1 var(--font-display);
+  color: var(--olive);
+}
+
+/* Full-size view */
+.notes-view {
+  width: min(720px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--cream);
+}
+
+.notes-view::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+.notes-view[open] {
+  animation: notes-in 0.25s ease;
+}
+
+@keyframes notes-in {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+.notes-view__inner {
+  position: relative;
+  margin: 0;
+  padding: 16px;
+}
+
+.notes-view__inner img {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 140px);
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.notes-view__close {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--olive);
+  color: var(--cream);
+  font-size: 18px;
+}
+
+.notes-view__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px 0;
+  font: 500 clamp(15px, 1.25vw, 18px) / 1 var(--font-body);
+}
+
+.notes-view__bar button {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.notes-view__bar button:hover {
+  background: var(--sage);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes-view[open] {
+    animation: none;
+  }
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1279px) {
+}
+
+@media (max-width: 900px) {
+  .case-hero--devsuite {
+    --overlap: calc((100% - 64px) * 0.5124 - 8px);
+  }
+  .case-hero--devsuite .case-hero__tab {
+    padding: 0 24px;
+  }
+  .case-hero--devsuite .case-hero__body {
+    padding: 22px 24px calc(var(--overlap) + 40px);
+  }
+  .case-hero--devsuite .case-hero__panel {
+    padding: 16px;
+  }
+  .case-hero--devsuite .case-hero__tags li + li::before {
+    margin-right: 14px;
+  }
+  .case-hero--devsuite .case-hero__tags {
+    gap: 8px 14px;
+  }
+  /* phones: QA Engineers -> Claude <-> MCP Server -> DevSuite API, stacked */
+  .flow {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+  .flow__block {
+    width: 100%;
+    padding-inline: 20px;
+  }
+  .flow__middle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow__side {
+    grid-column: 1;
+    justify-self: center;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+  }
+  .flow__swap {
+    flex-direction: row;
+    gap: 6px;
+    margin: 34px 0;
+  }
+  .flow__swap .flow__arrow--right {
+    rotate: 90deg;
+  }
+  .flow__swap .flow__arrow--left {
+    rotate: -90deg;
+  }
+  .flow__server {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    padding: 24px 18px 28px;
+  }
+  .flow__tool {
+    width: 100%;
+  }
+  .ds-docs {
+    margin-left: 0;
+    padding: 20px 0 0 20px;
+  }
+  .ds-docs__card {
+    padding: 28px 18px 24px;
+    box-shadow: -20px -20px 0 0 var(--olive);
+  }
+  .ds-docs__text,
+  .case-subhead--olive {
+    padding-left: 0;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .flow__tool {
+    padding-inline: 16px;
+  }
+  .flow__chips {
+    gap: 12px;
+  }
+  .flow__chips span {
+    width: 90px;
+  }
+}

@@ -1,0 +1,159 @@
+/* About Me page (Figma 13:4, 1440 wide) */
+
+.about {
+  overflow-x: clip;
+  padding: 101px 0 177px;
+}
+
+.about__inner {
+  width: min(1300px, calc(100% - 2 * clamp(20px, 4.6vw, 66px)));
+  margin-inline: auto;
+}
+
+/* "about me" with the butter circle behind it */
+.about__label {
+  position: relative;
+  display: inline-block;
+  padding: 12px 0 0 26px;
+  font: 500 clamp(44px, 4.45vw, 64px) / 1.2 var(--font-display);
+}
+
+.about__label-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.72em;
+  height: 1.72em;
+  border-radius: 50%;
+  background: var(--butter);
+}
+
+.about__label-text {
+  position: relative;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 723px) minmax(0, 513px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 40px;
+  margin-top: 33px;
+}
+
+.about__copy {
+  padding-left: 13px;
+}
+
+.about__title {
+  font: 500 clamp(40px, 4.45vw, 64px) / 1.2 var(--font-display);
+}
+
+.about__name {
+  color: var(--orange);
+}
+
+.about__bio {
+  margin-top: 21px;
+  padding-left: 6px;
+  font: 400 clamp(17px, 1.67vw, 24px) / 1.25 var(--font-body);
+}
+
+.about__bio p + p {
+  margin-top: 1.25em;
+}
+
+.about__hi {
+  font-weight: 500;
+  color: var(--orange);
+}
+
+/* Photo in a rounded black frame, with olive/sage circles peeking out */
+.about__photo {
+  position: relative;
+  margin: 98px 0 0;
+  width: 100%;
+  max-width: 513px;
+  justify-self: end;
+}
+
+.about__frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 513 / 657;
+  padding: 6.8% 6.4% 8%;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-xl);
+  background: var(--cream);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.about__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (hover: hover) {
+  .about__photo:hover .about__frame {
+    transform: rotate(-1.5deg) translateY(-6px);
+  }
+}
+
+/* positions are % of the 513 × 657 frame, so they scale with it */
+.about__circle {
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.about__circle--sage-top {
+  top: -5.3%;
+  left: -4.5%;
+  width: 34.5%;
+  background: var(--sage);
+}
+
+.about__circle--olive-top {
+  top: -7.8%;
+  left: -5.5%;
+  width: 29%;
+  background: var(--olive);
+}
+
+.about__circle--sage-bottom {
+  top: 93.5%;
+  left: 84.2%;
+  width: 24.8%;
+  background: var(--sage);
+}
+
+.about__circle--olive-bottom {
+  top: 78.7%;
+  left: 71%;
+  width: 38.2%;
+  background: var(--olive);
+}
+
+/* Stack the photo under the text once the columns get tight */
+@media (max-width: 1000px) {
+  .about {
+    padding: 56px 0 72px;
+  }
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 72px;
+  }
+  .about__copy,
+  .about__bio {
+    padding-left: 0;
+  }
+  .about__photo {
+    justify-self: center;
+    width: min(420px, 80%);
+    margin: 0 0 24px;
+  }
+}

@@ -1,0 +1,256 @@
+.projects {
+  padding: 0 0 150px;
+}
+
+.projects__inner {
+  width: min(1314px, calc(100% - 2 * clamp(20px, 4.4vw, 63px)));
+  margin-inline: auto;
+}
+
+/* Heading: yellow blob sits behind the word "Project" */
+.projects__title {
+  padding-left: 32px;
+  margin-bottom: 60px;
+}
+
+.projects__word {
+  position: relative;
+  display: inline-block;
+}
+
+.projects__blob {
+  position: absolute;
+  left: -26px;
+  top: 0;
+  width: 116px;
+  height: 101px;
+  max-width: none;
+}
+
+.projects__word-text {
+  position: relative;
+}
+
+.projects__nowrap {
+  white-space: nowrap;
+}
+
+.projects__arrows {
+  color: var(--orange);
+}
+
+.projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.project--flip .folder {
+  order: 2;
+  justify-self: start;
+}
+
+.project--flip .project__info {
+  order: 1;
+  padding-left: 21px;
+}
+
+/* ---- Folder: two offset layers, each a tab + body ---- */
+.folder {
+  --w: 561;
+  --h: 391;
+  position: relative;
+  width: 100%;
+  max-width: calc((var(--w) + var(--dx)) * 1px);
+}
+
+.folder__layer {
+  position: absolute;
+  width: calc(var(--w) / (var(--w) + var(--dx)) * 100%);
+  height: calc(var(--h) / (var(--h) + var(--dy)) * 100%);
+}
+
+/* In the design the front layer sits down and to the left of the back one */
+.folder__layer--back {
+  --c: var(--back);
+  right: 0;
+  top: 0;
+}
+
+.folder__layer--front {
+  --c: var(--front);
+  left: 0;
+  bottom: 0;
+}
+
+.folder__link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 50px;
+}
+
+.folder:has(.folder__link) {
+  transition: translate 0.25s ease, transform 0.25s ease;
+}
+
+.folder:has(.folder__link:hover) {
+  transform: translateY(-6px) rotate(-0.6deg);
+}
+
+.folder__img {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  object-fit: cover;
+}
+
+.folder__img--crop {
+  object-position: top;
+  border-radius: 0 0 30px 30px;
+}
+
+.folder__layer::before,
+.folder__layer::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  background: var(--c);
+}
+
+/* tab */
+.folder__layer::before {
+  top: 0;
+  width: 39.9%;
+  height: 10.08%;
+  border-radius: 50px 50px 0 0;
+}
+
+/* body */
+.folder__layer::after {
+  top: 10.08%;
+  right: 0;
+  bottom: 0;
+  border-radius: 0 50px 50px 50px;
+}
+
+/* ---- Text column ---- */
+.project__info {
+  max-width: 674px;
+  padding-top: 24px;
+}
+
+.project--flip .project__info {
+  padding-top: 5px;
+}
+
+.project__title {
+  font: 500 clamp(30px, 3.34vw, 48px) / 1.2 var(--font-display);
+}
+
+.project__title a {
+  background: linear-gradient(var(--orange), var(--orange)) 0 100% / 0 3px no-repeat;
+  transition: background-size 0.25s ease;
+}
+
+.project__title a:hover,
+.project__title a:focus-visible {
+  background-size: 100% 3px;
+}
+
+.project__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 14px 28px;
+  border-radius: var(--radius-xl);
+  background: var(--orange);
+  color: #fff;
+  font: 400 clamp(18px, 1.67vw, 24px) / 1 var(--font-body);
+  transition: transform 0.2s ease;
+}
+
+.project__more img {
+  width: 28px;
+  height: 14.7px;
+  max-width: none;
+  transition: transform 0.2s ease;
+}
+
+.project__more:hover {
+  transform: translateY(-2px);
+}
+
+.project__more:hover img {
+  transform: translateX(4px);
+}
+
+.project__description {
+  max-width: 643px;
+  margin-top: 25px;
+  font: 400 clamp(20px, 2.22vw, 32px) / normal var(--font-body);
+}
+
+.project__skills-label {
+  margin-top: 31px;
+  font: italic 700 clamp(22px, 2.22vw, 32px) / normal var(--font-display);
+  color: var(--orange);
+}
+
+.project__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  margin-top: 2px;
+}
+
+.project__skills li {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  font: italic 400 clamp(18px, 2.22vw, 32px) / 1.1 var(--font-ui);
+}
+
+.project__skills img {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+@media (max-width: 900px) {
+  .projects__title {
+    padding-left: 24px;
+    margin-bottom: 40px;
+  }
+  .projects__blob {
+    left: -24px;
+    width: 84px;
+    height: 73px;
+  }
+  .projects__list {
+    gap: 72px;
+  }
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  /* Folder always on top when stacked */
+  .project--flip .folder,
+  .project--flip .project__info {
+    order: 0;
+  }
+  .project--flip .folder {
+    order: -1;
+  }
+  .project__info,
+  .project--flip .project__info {
+    padding: 0 4px;
+  }
+}

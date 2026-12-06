@@ -1,0 +1,169 @@
+.values {
+  padding: 61px 0 90px;
+}
+
+.values__intro strong {
+  font-weight: 700;
+}
+
+.values__intro {
+  max-width: 1184px;
+  margin: -4px 0 88px 11px;
+  font-size: clamp(18px, 1.67vw, 24px);
+  line-height: normal;
+}
+
+.values__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 530px));
+  justify-content: space-between;
+  gap: 18px 92px;
+  width: min(1152px, 100% - 22px);
+  margin-inline: auto;
+}
+
+/* Cards in the same row match heights */
+.value {
+  display: flex;
+}
+
+.value__card {
+  flex: 1;
+  --lh: clamp(56px, 6.25vw, 90px);
+  perspective: 1400px;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+}
+
+.value__card:focus-visible {
+  outline-offset: 6px;
+}
+
+/* Both faces share one grid cell, so the card is as tall as the taller face */
+.value__inner {
+  display: grid;
+  height: 100%;
+  min-height: 355px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.value__card--tall .value__inner {
+  min-height: 433px;
+}
+
+.value__face {
+  grid-area: 1 / 1;
+  border-radius: var(--radius-xl);
+  background: var(--card-bg);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.value__face--front {
+  padding: 108px 56px 48px 57px;
+}
+
+.value__face--back {
+  display: flex;
+  align-items: center;
+  padding: 48px 56px;
+  transform: rotateY(180deg);
+}
+
+.value__card--dark .value__face--back {
+  color: var(--cream);
+}
+
+/* Flip on hover or keyboard focus, and on tap for touch screens */
+@media (hover: hover) {
+  .value__card:hover .value__inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.value__card:focus-visible .value__inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: none) {
+  .value__card.is-flipped .value__inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* "01 /" in large Sentient, then the italic title */
+.value__number {
+  display: block;
+  font: 500 calc(var(--lh) * 1.42) / var(--lh) var(--font-display);
+}
+
+.value__title {
+  margin-top: 27px;
+  font: italic 500 calc(var(--lh) * 0.71) / var(--lh) var(--font-display);
+}
+
+.value__body {
+  font-size: clamp(18px, 1.67vw, 24px);
+  line-height: 1.4;
+}
+
+.value__body strong {
+  font-weight: 700;
+}
+
+/* Reduced motion: swap faces with a quick fade instead of a 3D turn */
+@media (prefers-reduced-motion: reduce) {
+  .value__card .value__inner {
+    transform: none !important;
+  }
+  .value__face {
+    backface-visibility: visible;
+    transition: opacity 0.2s ease !important;
+  }
+  .value__face--back {
+    transform: none;
+    opacity: 0;
+  }
+  .value__card:focus-visible .value__face--back,
+  .value__card.is-flipped .value__face--back {
+    opacity: 1;
+  }
+  .value__card:focus-visible .value__face--front,
+  .value__card.is-flipped .value__face--front {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  .value__card:hover .value__face--back {
+    opacity: 1;
+  }
+  .value__card:hover .value__face--front {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .values {
+    padding: 48px 0 72px;
+  }
+  .values__intro {
+    margin: 8px 0 48px;
+  }
+  .values__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    width: 100%;
+  }
+  .value__inner,
+  .value__card--tall .value__inner {
+    min-height: 300px;
+  }
+  .value__face--front {
+    padding: 56px 32px 40px;
+  }
+  .value__face--back {
+    padding: 40px 32px;
+  }
+}

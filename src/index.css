@@ -1,0 +1,153 @@
+/* Design tokens taken from the Figma "Landing" frame */
+:root {
+  --cream: #fff7f2;
+  --orange: #f1743c;
+  --peach: #fea877;
+  --butter: #fce491;
+  --gold: #ffd545;
+  --sage: #cdc791;
+  --olive: #88834c;
+  --ink: #000;
+
+  --font-display: 'Sentient', Georgia, serif;
+  --font-body: 'Lexend', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+
+  --radius-xl: 50px;
+  --gutter: clamp(20px, 7.15vw, 103px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+/* Leave room for the sticky nav when jumping to a section */
+section,
+footer {
+  scroll-margin-top: 130px;
+}
+
+/* ---- Scroll effects (see src/hooks/useScrollEffects.js) ---- */
+
+/* Reveal on scroll. Uses translate/scale, not transform, so hover lifts
+   and card flips keep working. Content is only hidden once JS has run. */
+.can-reveal [data-reveal] {
+  opacity: 0;
+  translate: 0 40px;
+  transition:
+    opacity 0.8s ease var(--reveal-delay, 0ms),
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.2s ease;
+}
+
+.can-reveal [data-reveal='left'] {
+  translate: -60px 0;
+}
+
+.can-reveal [data-reveal='right'] {
+  translate: 60px 0;
+}
+
+.can-reveal [data-reveal='scale'] {
+  translate: 0 24px;
+  scale: 0.94;
+}
+
+.can-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Thin orange bar along the top that fills as you scroll */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 4px;
+  background: var(--orange);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* Shared page container (content starts ~103px from the left at 1440px wide) */
+.container {
+  width: min(1234px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+/* Section headings: Sentient Medium with an italic orange accent word */
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(36px, 4.45vw, 64px);
+  line-height: 1.4;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-progress {
+    display: none;
+  }
+  * {
+    transition: none !important;
+  }
+}

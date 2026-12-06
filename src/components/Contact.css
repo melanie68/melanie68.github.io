@@ -1,0 +1,109 @@
+/* Footer, matched to Figma node 145:74 (1440 × 416) */
+.contact {
+  overflow: hidden;
+  background: var(--orange);
+  color: var(--cream);
+}
+
+.contact__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+  width: min(1342px, calc(100% - 2 * clamp(20px, 3.4vw, 49px)));
+  min-height: 416px;
+  margin-inline: auto;
+  padding: 48px 0 64px;
+}
+
+.contact__pitch {
+  max-width: 533px;
+}
+
+.contact__dots {
+  width: 81px;
+  height: 23px;
+  margin-bottom: 11px;
+}
+
+.contact__title {
+  font: 700 clamp(40px, 4.45vw, 64px) / 1.36 var(--font-display);
+}
+
+.contact__tagline {
+  font: italic 500 clamp(30px, 3.34vw, 48px) / 1.4 var(--font-display);
+}
+
+.contact__lead {
+  margin-top: 2px;
+  font: 400 clamp(16px, 1.67vw, 24px) / 1.25 var(--font-body);
+}
+
+/* Link columns sitting on a big peach circle */
+.contact__links {
+  position: relative;
+  display: flex;
+  gap: clamp(48px, 7.5vw, 107px);
+  margin: -14px clamp(0px, 14vw, 205px) 0 0;
+  padding-top: 24px;
+}
+
+.contact__circle {
+  position: absolute;
+  top: 0;
+  left: 51px;
+  width: 310px;
+  height: 310px;
+  max-width: none;
+}
+
+.contact__col {
+  position: relative;
+}
+
+.contact__col:last-child {
+  padding-top: 4px;
+}
+
+.contact__heading {
+  white-space: nowrap;
+  margin-bottom: 21px;
+  font: 500 clamp(24px, 2.2vw, 32px) / 44px var(--font-display);
+}
+
+.contact__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.contact__col:last-child ul {
+  gap: 16px;
+}
+
+.contact__col a {
+  font: 400 clamp(18px, 1.67vw, 24px) / 30px var(--font-body);
+  transition: opacity 0.15s ease;
+}
+
+.contact__col a:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .contact__inner {
+    flex-direction: column;
+    min-height: 0;
+    padding: 56px 0 64px;
+  }
+  .contact__links {
+    margin: 0;
+  }
+  .contact__circle {
+    width: 240px;
+    height: 240px;
+    left: 20px;
+  }
+}
